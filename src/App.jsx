@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import {
   Dumbbell, UtensilsCrossed, Volume2, Download, Moon, Sun, Sparkles,
-  RefreshCw, Camera, Loader2, X, Quote, Save, ChevronDown, ChevronUp, Play, Pause
+  RefreshCw, Camera, Loader2, X, Quote, Save, ChevronDown, ChevronUp,
 } from "lucide-react";
 import { GoogleGenAI } from "@google/genai";
 import { motion, AnimatePresence } from "framer-motion";
@@ -64,6 +64,10 @@ const Select = React.memo(({ label, name, value, onChange, options, darkMode }) 
 =========================== */
 export default function App() {
   /* Theme & App State */
+  useEffect(() => {
+  generateDailyQuote();
+}, [generateDailyQuote]);
+
   const [darkMode, setDarkMode] = useState(localStorage.getItem("theme") === "dark");
   const [loading, setLoading] = useState(false);
   const [imageLoading, setImageLoading] = useState(false);
